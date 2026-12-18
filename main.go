@@ -68,6 +68,8 @@ func runAnalyze(args []string) int {
 
 	fmt.Printf("\nДинаміка: зростання %d, зниження %d, без змін %d (макс. ріст: %.2f USD)\n",
 		res.Up, res.Down, res.Same, res.MaxPositiveDiff)
+	fmt.Printf("Найбільша за модулем зміна: від спостереження %d до %d (%+.2f USD)\n",
+		res.MaxAbsFrom, res.MaxAbsTo, res.MaxAbsDiff)
 	return 0
 }
 

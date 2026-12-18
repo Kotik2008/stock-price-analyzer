@@ -63,6 +63,9 @@ type AnalysisResult struct {
 	Down            int
 	Same            int
 	MaxPositiveDiff float64
+	MaxAbsDiff      float64
+	MaxAbsFrom      int
+	MaxAbsTo        int
 }
 
 // NewStockSeries створює StockSeries із перевіркою предметних інваріантів.
@@ -156,6 +159,10 @@ func (s StockSeries) Analyze() AnalysisResult {
 
 	up, down, same := 0, 0, 0
 	maxDiff := 0.0
+	maxAbsDiff := s.prices[1] - s.prices[0]
+	maxAbsFrom := 1
+	maxAbsTo := 2
+
 	for i := 1; i < len(s.prices); i++ {
 		diff := s.prices[i] - s.prices[i-1]
 		if diff > 0 {
@@ -167,6 +174,11 @@ func (s StockSeries) Analyze() AnalysisResult {
 		}
 		if diff > maxDiff {
 			maxDiff = diff
+		}
+		if math.Abs(diff) > math.Abs(maxAbsDiff) {
+			maxAbsDiff = diff
+			maxAbsFrom = i
+			maxAbsTo = i + 1
 		}
 	}
 
@@ -183,5 +195,8 @@ func (s StockSeries) Analyze() AnalysisResult {
 		Down:            down,
 		Same:            same,
 		MaxPositiveDiff: maxDiff,
+		MaxAbsDiff:      maxAbsDiff,
+		MaxAbsFrom:      maxAbsFrom,
+		MaxAbsTo:        maxAbsTo,
 	}
 }
