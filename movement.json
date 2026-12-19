@@ -1,0 +1,12 @@
+{
+  "subject": "AAPL",
+  "unit": "USD",
+  "up": 11,
+  "down": 8,
+  "unchanged": 0,
+  "largest_change": {
+    "from": 14,
+    "to": 15,
+    "delta": 325.67
+  }
+}

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -238,6 +239,96 @@ func runAnalyzeCLI(args []string, gen generatorFunc, stdout, stderr io.Writer) i
 	return 0
 }
 
+type MovementChange struct {
+	From  int     `json:"from"`
+	To    int     `json:"to"`
+	Delta float64 `json:"delta"`
+}
+
+type MovementReport struct {
+	Subject       string          `json:"subject"`
+	Unit          string          `json:"unit"`
+	Up            int             `json:"up"`
+	Down          int             `json:"down"`
+	Unchanged     int             `json:"unchanged"`
+	LargestChange *MovementChange `json:"largest_change"`
+}
+
+func buildMovementReport(d Dataset, res analyzer.AnalysisResult) MovementReport {
+	var largest *MovementChange
+	if res.MaxAbsDiff != 0 {
+		largest = &MovementChange{
+			From:  res.MaxAbsFrom,
+			To:    res.MaxAbsTo,
+			Delta: res.MaxAbsDiff,
+		}
+	}
+	return MovementReport{
+		Subject:       res.Ticker,
+		Unit:          d.Unit,
+		Up:            res.Up,
+		Down:          res.Down,
+		Unchanged:     res.Same,
+		LargestChange: largest,
+	}
+}
+
+func runExportMovementCLI(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("export-movement", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+
+	inputPath := fs.String("input", defaultInput, "шлях до JSON-файла з даними")
+	outputPath := fs.String("output", "", "шлях для нового JSON-звіту динаміки")
+
+	if err := fs.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			printUsage(stdout)
+			return 0
+		}
+		return 2
+	}
+	if fs.NArg() != 0 {
+		fmt.Fprintln(stderr, "Помилка CLI: зайві позиційні аргументи не підтримуються.")
+		return 2
+	}
+	if strings.TrimSpace(*inputPath) == "" {
+		fmt.Fprintln(stderr, "Помилка CLI: шлях --input не може бути порожнім.")
+		return 2
+	}
+	if strings.TrimSpace(*outputPath) == "" {
+		fmt.Fprintln(stderr, "Помилка CLI: прапорець --output є обов'язковим і не може бути порожнім.")
+		return 2
+	}
+
+	data, err := loadDatasetFile(*inputPath)
+	if err != nil {
+		fmt.Fprintf(stderr, "Помилка читання JSON: %v\n", err)
+		return 1
+	}
+	series, _, err := validateDataset(data)
+	if err != nil {
+		fmt.Fprintf(stderr, "Помилка валідації JSON: %v\n", err)
+		return 1
+	}
+
+	res := series.Analyze()
+	report := buildMovementReport(data, res)
+
+	buf, err := json.MarshalIndent(report, "", "  ")
+	if err != nil {
+		fmt.Fprintf(stderr, "Помилка серіалізації JSON: %v\n", err)
+		return 1
+	}
+	buf = append(buf, '\n')
+
+	if err := writeNewFile(*outputPath, buf); err != nil {
+		fmt.Fprintf(stderr, "Помилка запису JSON: %v\n", err)
+		return 1
+	}
+
+	fmt.Fprintf(stdout, "Звіт динаміки збережено: %s\n", *outputPath)
+	return 0
+}
 func main() {
 	if len(os.Args) < 2 {
 		printUsage(os.Stdout)
@@ -250,6 +341,8 @@ func main() {
 		printUsage(os.Stdout)
 	case "analyze":
 		os.Exit(runAnalyzeCLI(os.Args[2:], defaultGenerator, os.Stdout, os.Stderr))
+	case "export-movement":
+		os.Exit(runExportMovementCLI(os.Args[2:], os.Stdout, os.Stderr))
 	default:
 		fmt.Fprintf(os.Stderr, "Невідома команда: %s\n", os.Args[1])
 		printUsage(os.Stdout)
