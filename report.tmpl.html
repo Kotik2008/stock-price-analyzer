@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} — {{.Subject}}</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, sans-serif; color: #172b46; background: #edf3f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 16px; }
+    main { max-width: 1000px; margin: auto; background: #fff; padding: 32px; border-top: 6px solid #086574; border-radius: 4px; }
+    .eyebrow { color: #086574; font-size: 0.85rem; letter-spacing: 0.08em; font-weight: bold; text-transform: uppercase; margin: 0; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 10px 0 6px; overflow-wrap: anywhere; }
+    h2 { margin-top: 28px; font-size: 1.2rem; border-bottom: 1px solid #dce5ec; padding-bottom: 6px; }
+    p { line-height: 1.5; overflow-wrap: anywhere; }
+    .meta, footer { color: #475569; font-size: 0.9rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 22px 0; }
+    .card { background: #f1f7f8; border: 1px solid #ccdde1; padding: 14px 16px; border-radius: 6px; }
+    .card strong { display: block; font-size: 1.55rem; margin-top: 6px; color: #0f172a; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    caption { text-align: left; padding-bottom: 8px; color: #475569; font-size: 0.9rem; }
+    th, td { padding: 10px; border-bottom: 1px solid #dce5ec; text-align: left; }
+    th { background: #172b46; color: #fff; }
+    .number { text-align: right; font-variant-numeric: tabular-nums; }
+    .note { background: #f8fafc; border-left: 4px solid #086574; padding: 10px 14px; margin-top: 14px; font-size: 0.92rem; }
+    footer { border-top: 1px solid #dce5ec; margin-top: 28px; padding-top: 14px; }
+    button { background: #086574; color: #fff; border: 0; padding: 10px 16px; border-radius: 4px; cursor: pointer; margin-top: 8px; }
+    @media (max-width: 600px) { main { padding: 18px; } }
+    @media print { body { background: #fff; padding: 0; } main { padding: 0; border: 0; } button { display: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Лабораторна робота № 4 · Варіант 30. Ціни закриття акцій</p>
+    <h1>{{.Title}}</h1>
+    <p><strong>Біржовий тикер:</strong> {{.Subject}} | <strong>Одиниці:</strong> {{.Unit}}</p>
+    <p class="meta">
+      Походження даних: {{.Source}} | Режим запуску: {{.RunMode}}<br>
+      Час отримання набору: {{.ObservedAt}}<br>
+      Час формування звіту: {{.GeneratedAt}}
+    </p>
+  </header>
+
+  <section aria-label="Основні показники" class="cards">
+    <div class="card">Кількість значень <strong>{{.Count}}</strong></div>
+    <div class="card">Сума ({{.Unit}}) <strong>{{printf "%.2f" .Sum}}</strong></div>
+    <div class="card">Середнє ({{.Unit}}) <strong>{{printf "%.2f" .Average}}</strong></div>
+    <div class="card">Мінімум ({{.Unit}}) <strong>{{printf "%.2f" .Min}}</strong></div>
+    <div class="card">Максимум ({{.Unit}}) <strong>{{printf "%.2f" .Max}}</strong></div>
+  </section>
+
+  <section>
+    <h2>Динаміка цін</h2>
+    <p>Зростання: <strong>{{.Up}}</strong> | Зниження: <strong>{{.Down}}</strong> | Без змін: <strong>{{.Same}}</strong> | Макс. ріст: <strong>{{printf "%.2f" .MaxPositiveDiff}} {{.Unit}}</strong></p>
+    <p>Найбільша за модулем зміна: від спостереження <strong>{{.MaxAbsFrom}}</strong> до <strong>{{.MaxAbsTo}}</strong> (<strong>{{printf "%+.2f" .MaxAbsDiff}} {{.Unit}}</strong>)</p>
+  </section>
+
+  <section>
+    <h2>Категорії цін</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Категорія</th><th scope="col" class="number">Кількість</th></tr></thead>
+        <tbody>
+        {{range .Categories}}
+          <tr><td>{{.Name}}</td><td class="number">{{.Count}}</td></tr>
+        {{end}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Повторювані ціни</h2>
+    {{if .Duplicates}}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col" class="number">Ціна ({{.Unit}})</th><th scope="col" class="number">Частота</th></tr></thead>
+        <tbody>
+        {{range .Duplicates}}
+          <tr><td class="number">{{printf "%.2f" .Price}}</td><td class="number">{{.Count}}</td></tr>
+        {{end}}
+        </tbody>
+      </table>
+    </div>
+    {{else}}
+    <p>Повторів у наборі не знайдено.</p>
+    {{end}}
+  </section>
+
+  <section>
+    <h2>Вихідний набір значень</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Усі значення наведено у вихідному порядку спостережень.</caption>
+        <thead><tr><th scope="col" class="number">№</th><th scope="col" class="number">Ціна ({{.Unit}})</th><th scope="col">Категорія</th></tr></thead>
+        <tbody>
+        {{range .Rows}}
+          <tr><td class="number">{{.Index}}</td><td class="number">{{printf "%.2f" .Price}}</td><td>{{.Category}}</td></tr>
+        {{end}}
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><strong>Пояснення:</strong> первинні дані зберігаються у JSON без попереднього округлення. Для відображення в HTML усі грошові показники округлено до 2 знаків після крапки.</p>
+  </section>
+
+  <footer>
+    <p>Самодостатній HTML-звіт згенеровано програмою <code>stock-price-analyzer</code> за допомогою <code>html/template</code>. Усі дані видимі без JavaScript та інтернету.</p>
+    <button type="button" id="print-report" hidden>Друк звіту</button>
+  </footer>
+</main>
+<script>
+  const btn = document.getElementById('print-report');
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', () => window.print());
+  }
+</script>
+</body>
+</html>

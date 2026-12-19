@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аналіз цін закриття акцій — AAPL</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, sans-serif; color: #172b46; background: #edf3f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 16px; }
+    main { max-width: 1000px; margin: auto; background: #fff; padding: 32px; border-top: 6px solid #086574; border-radius: 4px; }
+    .eyebrow { color: #086574; font-size: 0.85rem; letter-spacing: 0.08em; font-weight: bold; text-transform: uppercase; margin: 0; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 10px 0 6px; overflow-wrap: anywhere; }
+    h2 { margin-top: 28px; font-size: 1.2rem; border-bottom: 1px solid #dce5ec; padding-bottom: 6px; }
+    p { line-height: 1.5; overflow-wrap: anywhere; }
+    .meta, footer { color: #475569; font-size: 0.9rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 22px 0; }
+    .card { background: #f1f7f8; border: 1px solid #ccdde1; padding: 14px 16px; border-radius: 6px; }
+    .card strong { display: block; font-size: 1.55rem; margin-top: 6px; color: #0f172a; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    caption { text-align: left; padding-bottom: 8px; color: #475569; font-size: 0.9rem; }
+    th, td { padding: 10px; border-bottom: 1px solid #dce5ec; text-align: left; }
+    th { background: #172b46; color: #fff; }
+    .number { text-align: right; font-variant-numeric: tabular-nums; }
+    .note { background: #f8fafc; border-left: 4px solid #086574; padding: 10px 14px; margin-top: 14px; font-size: 0.92rem; }
+    footer { border-top: 1px solid #dce5ec; margin-top: 28px; padding-top: 14px; }
+    button { background: #086574; color: #fff; border: 0; padding: 10px 16px; border-radius: 4px; cursor: pointer; margin-top: 8px; }
+    @media (max-width: 600px) { main { padding: 18px; } }
+    @media print { body { background: #fff; padding: 0; } main { padding: 0; border: 0; } button { display: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Лабораторна робота № 4 · Варіант 30. Ціни закриття акцій</p>
+    <h1>Аналіз цін закриття акцій</h1>
+    <p><strong>Біржовий тикер:</strong> AAPL | <strong>Одиниці:</strong> USD</p>
+    <p class="meta">
+      Походження даних: generator | Режим запуску: offline<br>
+      Час отримання набору: 2026-12-19T14:51:14Z<br>
+      Час формування звіту: 2026-12-19T14:51:14Z
+    </p>
+  </header>
+
+  <section aria-label="Основні показники" class="cards">
+    <div class="card">Кількість значень <strong>20</strong></div>
+    <div class="card">Сума (USD) <strong>6087.89</strong></div>
+    <div class="card">Середнє (USD) <strong>304.39</strong></div>
+    <div class="card">Мінімум (USD) <strong>36.29</strong></div>
+    <div class="card">Максимум (USD) <strong>592.47</strong></div>
+  </section>
+
+  <section>
+    <h2>Динаміка цін</h2>
+    <p>Зростання: <strong>11</strong> | Зниження: <strong>8</strong> | Без змін: <strong>0</strong> | Макс. ріст: <strong>325.67 USD</strong></p>
+    <p>Найбільша за модулем зміна: від спостереження <strong>14</strong> до <strong>15</strong> (<strong>&#43;325.67 USD</strong>)</p>
+  </section>
+
+  <section>
+    <h2>Категорії цін</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Категорія</th><th scope="col" class="number">Кількість</th></tr></thead>
+        <tbody>
+        
+          <tr><td>Низька (&lt; 50)</td><td class="number">2</td></tr>
+        
+          <tr><td>Помірна (50–199.99)</td><td class="number">3</td></tr>
+        
+          <tr><td>Висока (200–499.99)</td><td class="number">13</td></tr>
+        
+          <tr><td>Дуже висока (&gt;= 500)</td><td class="number">2</td></tr>
+        
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Повторювані ціни</h2>
+    
+    <p>Повторів у наборі не знайдено.</p>
+    
+  </section>
+
+  <section>
+    <h2>Вихідний набір значень</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Усі значення наведено у вихідному порядку спостережень.</caption>
+        <thead><tr><th scope="col" class="number">№</th><th scope="col" class="number">Ціна (USD)</th><th scope="col">Категорія</th></tr></thead>
+        <tbody>
+        
+          <tr><td class="number">1</td><td class="number">233.82</td><td>Висока (200–499.99)</td></tr>
+        
+          <tr><td class="number">2</td><td class="number">49.60</td><td>Низька (&lt; 50)</td></tr>
+        
+          <tr><td class="number">3</td><td class="number">372.46</td><td>Висока (200–499.99)</td></tr>
+        
+          <tr><td class="number">4</td><td class="number">135.29</td><td>Помірна (50–199.99)</td></tr>
+        
+          <tr><td class="number">5</td><td class="number">36.29</td><td>Низька (&lt; 50)</td></tr>
+        
+          <tr><td class="number">6</td><td class="number">239.92</td><td>Висока (200–499.99)</td></tr>
+        
+          <tr><td class="number">7</td><td class="number">497.73</td><td>Висока (200–499.99)</td></tr>
+        
+          <tr><td class="number">8</td><td class="number">240.67</td><td>Висока (200–499.99)</td></tr>
+        
+          <tr><td class="number">9</td><td class="number">239.83</td><td>Висока (200–499.99)</td></tr>
+        
+          <tr><td class="number">10</td><td class="number">397.83</td><td>Висока (200–499.99)</td></tr>
+        
+          <tr><td class="number">11</td><td class="number">451.38</td><td>Висока (200–499.99)</td></tr>
+        
+          <tr><td class="number">12</td><td class="number">140.76</td><td>Помірна (50–199.99)</td></tr>
+        
+          <tr><td class="number">13</td><td class="number">227.01</td><td>Висока (200–499.99)</td></tr>
+        
+          <tr><td class="number">14</td><td class="number">82.74</td><td>Помірна (50–199.99)</td></tr>
+        
+          <tr><td class="number">15</td><td class="number">408.41</td><td>Висока (200–499.99)</td></tr>
+        
+          <tr><td class="number">16</td><td class="number">289.72</td><td>Висока (200–499.99)</td></tr>
+        
+          <tr><td class="number">17</td><td class="number">437.42</td><td>Висока (200–499.99)</td></tr>
+        
+          <tr><td class="number">18</td><td class="number">439.54</td><td>Висока (200–499.99)</td></tr>
+        
+          <tr><td class="number">19</td><td class="number">575.00</td><td>Дуже висока (&gt;= 500)</td></tr>
+        
+          <tr><td class="number">20</td><td class="number">592.47</td><td>Дуже висока (&gt;= 500)</td></tr>
+        
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><strong>Пояснення:</strong> первинні дані зберігаються у JSON без попереднього округлення. Для відображення в HTML усі грошові показники округлено до 2 знаків після крапки.</p>
+  </section>
+
+  <footer>
+    <p>Самодостатній HTML-звіт згенеровано програмою <code>stock-price-analyzer</code> за допомогою <code>html/template</code>. Усі дані видимі без JavaScript та інтернету.</p>
+    <button type="button" id="print-report" hidden>Друк звіту</button>
+  </footer>
+</main>
+<script>
+  const btn = document.getElementById('print-report');
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', () => window.print());
+  }
+</script>
+</body>
+</html>
